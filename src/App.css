@@ -1,0 +1,402 @@
+/* Dark theme animations and effects */
+@keyframes wave-flag {
+  0%, 100% { transform: rotate(-3deg) scaleX(1); }
+  25% { transform: rotate(3deg) scaleX(0.95); }
+  50% { transform: rotate(-2deg) scaleX(1.05); }
+  75% { transform: rotate(2deg) scaleX(0.98); }
+}
+
+@keyframes float-dark {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+@keyframes pulse-glow-dark {
+  0%, 100% { 
+    box-shadow: 0 0 30px rgba(1, 65, 28, 0.5), 0 0 60px rgba(1, 65, 28, 0.2); 
+  }
+  50% { 
+    box-shadow: 0 0 50px rgba(1, 65, 28, 0.8), 0 0 100px rgba(1, 65, 28, 0.4); 
+  }
+}
+
+@keyframes slide-up-dark {
+  from {
+    opacity: 0;
+    transform: translateY(80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes jf17-flight {
+  0% { 
+    transform: translateX(-300px) translateY(50px) rotate(15deg); 
+    opacity: 0;
+  }
+  10% { 
+    opacity: 1;
+  }
+  90% { 
+    opacity: 1;
+  }
+  100% { 
+    transform: translateX(calc(100vw + 300px)) translateY(-50px) rotate(15deg); 
+    opacity: 0;
+  }
+}
+
+@keyframes smoke-trail {
+  0% { 
+    opacity: 0.9; 
+    transform: scale(0.5) translateY(0) rotate(0deg); 
+  }
+  100% { 
+    opacity: 0; 
+    transform: scale(2) translateY(-150px) rotate(180deg); 
+  }
+}
+
+@keyframes blood-splatter {
+  0% { 
+    opacity: 0; 
+    transform: scale(0) translateY(-20px); 
+  }
+  50% { 
+    opacity: 0.8; 
+    transform: scale(1) translateY(0px); 
+  }
+  100% { 
+    opacity: 0; 
+    transform: scale(1.5) translateY(80px); 
+  }
+}
+
+@keyframes crack-wall {
+  0% { 
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); 
+  }
+  100% { 
+    clip-path: polygon(0 0, 95% 5%, 90% 100%, 5% 95%); 
+  }
+}
+
+@keyframes sparkle-dark {
+  0%, 100% { 
+    opacity: 0; 
+    transform: scale(0) rotate(0deg); 
+  }
+  50% { 
+    opacity: 1; 
+    transform: scale(1) rotate(180deg); 
+  }
+}
+
+@keyframes confetti-fall-dark {
+  0% { 
+    transform: translateY(-100vh) rotateZ(0deg); 
+    opacity: 1;
+  }
+  100% { 
+    transform: translateY(100vh) rotateZ(720deg); 
+    opacity: 0;
+  }
+}
+
+@keyframes particle-float-dark {
+  0% { 
+    transform: translateY(0px) translateX(0px) scale(1); 
+    opacity: 1;
+  }
+  100% { 
+    transform: translateY(-100px) translateX(50px) scale(0); 
+    opacity: 0;
+  }
+}
+
+@keyframes loading-pulse {
+  0%, 100% { 
+    transform: scale(1); 
+    opacity: 1;
+  }
+  50% { 
+    transform: scale(1.1); 
+    opacity: 0.7;
+  }
+}
+
+@keyframes text-glow {
+  0%, 100% { 
+    text-shadow: 0 0 20px rgba(1, 65, 28, 0.5); 
+  }
+  50% { 
+    text-shadow: 0 0 40px rgba(1, 65, 28, 0.8), 0 0 60px rgba(1, 65, 28, 0.3); 
+  }
+}
+
+@keyframes parallax-bg {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-50px); }
+}
+
+/* Animation classes */
+.wave-flag {
+  animation: wave-flag 4s ease-in-out infinite;
+  transform-origin: left center;
+}
+
+.float-dark {
+  animation: float-dark 4s ease-in-out infinite;
+}
+
+.pulse-glow-dark {
+  animation: pulse-glow-dark 3s ease-in-out infinite;
+}
+
+.slide-up-dark {
+  animation: slide-up-dark 1s ease-out forwards;
+}
+
+.jf17-jet {
+  position: fixed;
+  z-index: 1000;
+  animation: jf17-flight 12s linear infinite;
+  top: 15%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.8));
+}
+
+.smoke-trail {
+  position: absolute;
+  background: radial-gradient(circle, rgba(100, 100, 100, 0.8), transparent);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: smoke-trail 4s ease-out forwards;
+}
+
+.blood-splatter {
+  position: absolute;
+  background: radial-gradient(circle, rgba(139, 0, 0, 0.9), rgba(139, 0, 0, 0.3));
+  border-radius: 50%;
+  pointer-events: none;
+  animation: blood-splatter 3s ease-out forwards;
+}
+
+.crack-wall {
+  animation: crack-wall 2s ease-in-out forwards;
+}
+
+.sparkle-dark {
+  position: absolute;
+  background: radial-gradient(circle, #FFD700, rgba(255, 215, 0, 0.3));
+  border-radius: 50%;
+  pointer-events: none;
+  animation: sparkle-dark 3s ease-in-out infinite;
+}
+
+.confetti-dark {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 1000;
+  animation: confetti-fall-dark 4s linear infinite;
+}
+
+.particle-dark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(1, 65, 28, 0.8);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particle-float-dark 5s ease-out infinite;
+}
+
+.loading-pulse {
+  animation: loading-pulse 2s ease-in-out infinite;
+}
+
+.text-glow {
+  animation: text-glow 3s ease-in-out infinite;
+}
+
+.parallax-bg {
+  animation: parallax-bg 20s ease-in-out infinite alternate;
+}
+
+/* Dark theme scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #01411C, #22C55E);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #22C55E, #01411C);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Dark custom cursor styles */
+.custom-cursor-dark {
+  position: fixed;
+  width: 25px;
+  height: 25px;
+  background: radial-gradient(circle, rgba(1, 65, 28, 0.8), transparent);
+  border: 2px solid rgba(1, 65, 28, 0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: all 0.15s ease;
+  mix-blend-mode: screen;
+}
+
+.cursor-hover-dark {
+  transform: scale(2.5);
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.8), rgba(1, 65, 28, 0.4));
+  border-color: rgba(255, 215, 0, 0.8);
+}
+
+/* Background overlays for readability */
+.dark-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(1, 65, 28, 0.3) 50%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+}
+
+.war-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(139, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0.8) 50%,
+    rgba(139, 0, 0, 0.3) 100%
+  );
+}
+
+/* Broken wall effect */
+.broken-wall {
+  position: relative;
+  overflow: hidden;
+}
+
+.broken-wall::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(45deg, transparent 30%, rgba(139, 0, 0, 0.3) 35%, transparent 40%),
+    linear-gradient(-45deg, transparent 60%, rgba(139, 0, 0, 0.2) 65%, transparent 70%),
+    linear-gradient(90deg, transparent 20%, rgba(0, 0, 0, 0.4) 25%, transparent 30%);
+  z-index: 1;
+}
+
+.broken-wall::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M10,10 L90,15 L85,90 L15,85 Z" fill="none" stroke="rgba(139,0,0,0.3)" stroke-width="2"/></svg>');
+  z-index: 2;
+  opacity: 0.6;
+}
+
+/* Responsive typography */
+@media (max-width: 768px) {
+  .hero-title-dark {
+    font-size: 3rem;
+  }
+  
+  .section-title-dark {
+    font-size: 2.5rem;
+  }
+}
+
+/* Full-screen section backgrounds */
+.section-bg {
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 768px) {
+  .section-bg {
+    background-attachment: scroll;
+  }
+}
+
+/* Text readability enhancements */
+.text-shadow-dark {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.backdrop-blur-dark {
+  backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Loading screen styles */
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #000000, #01411C, #000000);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.loading-flag {
+  width: 120px;
+  height: 80px;
+  background: linear-gradient(to right, #ffffff 25%, #01411C 25%);
+  position: relative;
+  margin-bottom: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 0 30px rgba(1, 65, 28, 0.5);
+}
+
+.loading-flag::before {
+  content: '★';
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #01411C;
+  font-size: 1.5rem;
+}
+
+.loading-flag::after {
+  content: '●';
+  position: absolute;
+  left: 15px;
+  top: 65%;
+  transform: translateY(-50%);
+  color: #01411C;
+  font-size: 1rem;
+}
